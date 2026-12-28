@@ -1,4 +1,4 @@
-import { CONFIG, EN, ES, PROJECTS, SERVICES } from './content.js?v=2';
+import { CONFIG, EN, ES, PROJECTS, SERVICES } from './content.js?v=3';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -66,6 +66,14 @@ function paint() {
   const wide = W > 900;
   const hb = top.offsetHeight, rb = $('#rail').offsetHeight;
   const a = wide ? { x: W * .28, y: hb, w: W * .72, h: H - hb - rb } : { x: 0, y: H * .41, w: W, h: H * .59 - rb };
+  // On phones the first view starts with the whole plaza below the buttons, then grows into place.
+  const intro = !wide && plaza && !still ? 1 - ease(ramp(p, .05, .11)) : 0;
+  if (intro > 0) {
+    const e = plaza.extent(0, a), y0 = steps[0].offsetTop + steps[0].offsetHeight + 16, room = H - rb - 6 - y0;
+    const k = clamp(Math.min(room / (e.bottom - e.top), (W - 20) / (e.right - e.left)), .62, 1.15);
+    a.x = mix(a.x, W / 2 - ((e.left + e.right) / 2 - a.x) * k, intro); a.y = mix(a.y, y0 - (e.top - a.y) * k, intro);
+    a.w *= mix(1, k, intro); a.h *= mix(1, k, intro);
+  }
   const c = compare.getBoundingClientRect(), s = stage.getBoundingClientRect();
   const b = { x: c.left - s.left, y: c.top - s.top, w: c.width, h: c.height };
   const rect = { x: mix(a.x, b.x, card), y: mix(a.y, b.y, card), w: mix(a.w, b.w, card), h: mix(a.h, b.h, card) };
@@ -114,7 +122,7 @@ if (matchMedia('(pointer:fine)').matches && !calm) {
 async function startPlaza() {
   measure(); paint();
   try {
-    const { createPlaza } = await import('./plaza.js?v=2');
+    const { createPlaza } = await import('./plaza.js?v=3');
     plaza = createPlaza(canvas, { mobile: innerWidth < 900, calm });
     canvas.addEventListener('webglcontextlost', () => fallback());
     measure(); goal = cur = progress(); paint();
@@ -126,7 +134,9 @@ new ResizeObserver(measure).observe(stage);
 /* ---------- projects ---------- */
 const reel = $('#reel'), tabs = $('#tabs'), about = $('#about'), count = $('#count');
 let pi = 0, at = -1, cards = [];
-tabs.innerHTML = PROJECTS.map((p, i) => `<button type="button" role="tab" id="tab-${p.id}" aria-controls="reel" aria-selected="${!i}" tabindex="${i ? -1 : 0}">${p.name}</button>`).join('');
+const CAMERA = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5.5" width="13.5" height="13" rx="3"/><path d="M15.5 10.4 L22 6.6 V17.4 L15.5 13.6 Z"/></svg>';
+const nameOf = p => (lang === 'es' && p.nameEs) || p.name;
+tabs.innerHTML = PROJECTS.map((p, i) => `<button type="button" role="tab" id="tab-${p.id}" aria-controls="reel" aria-selected="${!i}" tabindex="${i ? -1 : 0}"><img src="${p.items[p.cover].sm}" alt="" loading="lazy"><span></span></button>`).join('');
 $$('button', tabs).forEach((b, i, all) => {
   b.addEventListener('click', () => openProject(i));
   b.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); const n = (i + d + all.length) % all.length; openProject(n); all[n].focus(); } });
@@ -135,7 +145,7 @@ function openProject(i) {
   pi = i; at = -1; const p = PROJECTS[i];
   $$('button', tabs).forEach((b, k) => { b.setAttribute('aria-selected', String(k === i)); b.tabIndex = k === i ? 0 : -1; });
   reel.setAttribute('aria-labelledby', 'tab-' + p.id);
-  reel.innerHTML = p.items.map(m => `<button type="button" class="card${m.video ? ' vid' : ''}"><span><img src="${m.sm}" alt="" loading="lazy" draggable="false">${m.video ? `<video muted loop playsinline preload="none" src="${m.video}"></video>` : ''}</span><em></em></button>`).join('');
+  reel.innerHTML = p.items.map(m => `<button type="button" class="card${m.video ? ' vid' : ''}"><span><img src="${m.sm}" alt="" loading="lazy" draggable="false">${m.video ? `<video muted loop playsinline preload="none" src="${m.video}"></video>` : ''}</span><em>${m.video ? CAMERA : ''}<b></b></em></button>`).join('');
   cards = $$('.card', reel);
   cards.forEach((c, k) => c.addEventListener('click', () => { if (moved) return; k === at ? openBox(k) : goTo(k); }));
   labelCards();
@@ -144,19 +154,30 @@ function openProject(i) {
 }
 function labelCards() {
   const p = PROJECTS[pi]; if (!cards.length) return;
-  cards.forEach((c, k) => { const m = p.items[k]; $('em', c).textContent = m[lang]; $('img', c).alt = m[lang]; });
+  $$('button span', tabs).forEach((s, i) => { s.textContent = nameOf(PROJECTS[i]); });
+  cards.forEach((c, k) => { const m = p.items[k]; $('b', c).textContent = m[lang]; $('img', c).alt = m[lang]; c.setAttribute('aria-label', m.video ? `${m[lang]} (${t('video').toLowerCase()})` : m[lang]); });
   about.innerHTML = `<strong></strong><span></span><p></p>`;
-  $('strong', about).textContent = p.name; $('span', about).textContent = p.place; $('p', about).textContent = p[lang];
+  $('strong', about).textContent = nameOf(p); $('span', about).textContent = p.place; $('p', about).textContent = p[lang];
 }
 const goTo = k => { k = clamp(k, 0, cards.length - 1); const c = cards[k]; reel.scrollTo({ left: c.offsetLeft - (reel.clientWidth - c.offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' }); };
 function turn() {                                        // cards fold away from the center, like photos on a ring
-  const mid = reel.scrollLeft + reel.clientWidth / 2; let best = 0, bd = 1e9;
-  const pull = innerWidth < 900 ? -19 : -4;              // on phones the neighbors tuck in closer so the ring reads
-  cards.forEach((c, k) => {
-    const w = c.offsetWidth, d = (c.offsetLeft + w / 2 - mid) / w, a = Math.abs(d), s = Math.sign(d), f = Math.min(a, 1), far = Math.max(0, a - 1);
+  if (!cards.length) return;
+  const w = cards[0].offsetWidth, mid = reel.scrollLeft + reel.clientWidth / 2, P = 1300, gap = innerWidth < 900 ? 16 : 44;
+  let best = 0, bd = 1e9;
+  // Fold each card, then measure how wide it looks so every gap can be the same size.
+  const pose = cards.map((c, k) => {
+    const d = (c.offsetLeft + w / 2 - mid) / w, a = Math.abs(d), f = Math.min(a, 1), far = Math.max(0, a - 1);
     if (a < bd) { bd = a; best = k; }
-    c.style.transform = `perspective(1300px) translateX(${s * (f * pull - far * 17)}%) translateZ(${-f * 150 - far * 95}px) rotateY(${-s * (f * 38 + Math.min(far, 2) * 9)}deg)`;
-    c.style.zIndex = 50 - Math.round(a * 4); c.style.setProperty('--shade', clamp(a * .26, 0, .66).toFixed(2));
+    const z = -f * 150 - far * 95, r = -Math.sign(d) * (f * 38 + Math.min(far, 2) * 9), th = r * Math.PI / 180;
+    const edge = x => x * Math.cos(th) * P / (P - z + x * Math.sin(th));
+    return { d, a, z, r, L: -edge(-w / 2), R: edge(w / 2), x: 0 };
+  });
+  for (let k = 1; k < pose.length; k++) pose[k].x = pose[k - 1].x + pose[k - 1].R + gap + pose[k].L;
+  const pos = clamp(-pose[0].d, 0, pose.length - 1), i0 = Math.min(Math.floor(pos), pose.length - 2), zero = mix(pose[i0].x, pose[i0 + 1].x, pos - i0);
+  cards.forEach((c, k) => {
+    const q = pose[k];
+    c.style.transform = `translateX(${(q.x - zero - q.d * w).toFixed(2)}px) perspective(${P}px) translateZ(${q.z.toFixed(1)}px) rotateY(${q.r.toFixed(2)}deg)`;
+    c.style.zIndex = 50 - Math.round(q.a * 4); c.style.setProperty('--shade', clamp(q.a * .26, 0, .66).toFixed(2));
   });
   if (best !== at) {
     at = best; count.textContent = `${at + 1} / ${cards.length}`;
@@ -187,7 +208,7 @@ function showBox(k) {
   const items = PROJECTS[pi].items; bi = (k + items.length) % items.length; const m = items[bi];
   media.innerHTML = m.video ? `<video src="${m.video}" poster="${m.sm}" controls loop playsinline ${calm ? '' : 'autoplay'} muted></video>` : `<img src="${m.src}" alt="">`;
   if (!m.video) media.firstChild.alt = m[lang];
-  $('#boxCap').textContent = `${m[lang]}, ${PROJECTS[pi].name}`;
+  $('#boxCap').textContent = `${m[lang]}, ${nameOf(PROJECTS[pi])}`;
 }
 $('#boxX').addEventListener('click', () => box.close()); $('#boxP').addEventListener('click', () => showBox(bi - 1)); $('#boxN').addEventListener('click', () => showBox(bi + 1));
 box.addEventListener('click', e => { if (e.target === media || e.target === box) box.close(); });

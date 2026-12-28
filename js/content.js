@@ -24,7 +24,7 @@ export const ES = {
   'r1': 'Terreno', 'r2': 'Base', 'r3': 'Piedra', 'r4': 'Adoquín', 'r5': 'Entorno',
   'hero.still': 'SWD construye plazas, muros, senderos y cimientos para proyectos comerciales en Georgia.',
   'real.title': 'Construida en Lawrenceville',
-  'real.text': 'Este es el Lawrenceville Gateway Trailhead. Arrastra el control para comparar el modelo 3D con la obra en diciembre de 2026.',
+  'real.text': 'Este es el Lawrenceville Gateway Trailhead. Arrastra el control para comparar el modelo 3D con la obra.',
   'real.alt': 'Equipo terminando la plaza de adoquín al atardecer, Lawrenceville Gateway Trailhead',
   'real.model': 'Modelo 3D', 'real.photo': 'Foto de obra', 'real.slider': 'Comparar modelo 3D y foto de obra',
   'projects.title': 'Proyectos', 'services.title': 'Lo que construimos',
@@ -53,7 +53,7 @@ const vid = (f, en, es) => ({ video: `assets/video/${f}.mp4`, sm: `assets/video/
 
 export const PROJECTS = [
   {
-    id: 'lawrenceville', name: 'Lawrenceville Gateway Trailhead', place: 'Lawrenceville, Georgia',
+    id: 'lawrenceville', cover: 2, name: 'Lawrenceville Gateway Trailhead', place: 'Lawrenceville, Georgia',
     en: 'A circular plaza where the trail begins: stone seat walls, a center wall and herringbone brick in two colors.',
     es: 'Una plaza circular donde empieza el sendero: muros bajos de piedra, un muro central y ladrillo en espina de pez en dos colores.',
     items: [
@@ -71,7 +71,7 @@ export const PROJECTS = [
     ]
   },
   {
-    id: 'peachtree', name: 'Town Center Viewpoint', place: 'Peachtree Corners, Georgia',
+    id: 'peachtree', cover: 2, name: 'Town Center Viewpoint', place: 'Peachtree Corners, Georgia',
     en: 'A curved concrete overlook built into the hillside, and the walkway that leads to it.',
     es: 'Un mirador curvo de concreto construido en la ladera y el sendero que llega hasta él.',
     items: [
@@ -90,15 +90,15 @@ export const PROJECTS = [
     ]
   },
   {
-    id: 'athens', name: 'Athens Foundation', place: 'Athens, Georgia',
-    en: 'New concrete foundation walls and framing under a raised house.',
-    es: 'Muros de cimentación de concreto y estructura de madera bajo una casa elevada.',
+    id: 'athens', cover: 2, name: 'Historic Home Foundation', nameEs: 'Cimiento de casa histórica', place: 'Athens, Georgia',
+    en: 'A new concrete foundation under a house more than 100 years old. We build what holds it up; the historic house stays as it is.',
+    es: 'Una cimentación nueva de concreto para una casa de más de 100 años. Construimos lo que la sostiene; la casa histórica se queda como está.',
     items: [
       img('athens-07-opening', 'Window and door openings', 'Aberturas de ventana y puerta'),
-      vid('athens-video-framing', 'Insulation and framing', 'Aislamiento y estructura'),
-      img('athens-03-corner', 'Foundation wall', 'Muro de cimentación'),
-      img('athens-01-doorway', 'Formed opening', 'Abertura en el muro'),
-      img('athens-05-lifted', 'House raised on cribbing', 'Casa elevada sobre soportes'),
+      vid('athens-video-framing', 'Inside the foundation', 'Dentro de la cimentación'),
+      img('athens-03-corner', 'New foundation wall', 'Muro de cimentación nuevo'),
+      img('athens-05-lifted', 'House raised for the work', 'Casa elevada para la obra'),
+      img('athens-01-doorway', 'Opening in the foundation', 'Abertura en la cimentación'),
       img('athens-04-saw', 'Framing station', 'Estación de corte'),
       img('athens-02-wall', 'Wall detail', 'Detalle del muro')
     ]

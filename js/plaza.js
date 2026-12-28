@@ -521,6 +521,17 @@ export function createPlaza(canvas, { mobile = false, calm = false } = {}) {
   return {
     renderer,
     resize(w, h, dpr) { W0 = w; H0 = h; renderer.setPixelRatio(dpr); renderer.setSize(w, h, false); },
+    // Screen box (px) of the layout, the trail stubs and the excavator at progress p, framed in rect.
+    extent(p, rect) {
+      const [a, e, d0, ty, fov] = track(p), asp = rect.w / rect.h, d = d0 * max(1, 1.28 / asp), ar = a * deg, er = e * deg;
+      const cam = new THREE.PerspectiveCamera(fov, asp, .1, 320);
+      cam.position.set(cos(ar) * cos(er) * d, sin(er) * d, sin(ar) * cos(er) * d); cam.lookAt(0, ty, 0); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
+      const pts = [[4.6, 2.9, -9.9], [6.4, 2.2, -11.4], [2.4, 3, -7.2], [-2.6, 0, -15.5], [.9, 0, -15.5]];
+      for (let i = 0; i < 48; i++) pts.push([cos(i / 24 * PI) * 10.3, 0, sin(i / 24 * PI) * 10.3]);
+      const b = { left: 1e9, right: -1e9, top: 1e9, bottom: -1e9 };
+      for (const q of pts) { V.set(...q).project(cam); const x = rect.x + (V.x + 1) / 2 * rect.w, y = rect.y + (1 - V.y) / 2 * rect.h; b.left = min(b.left, x); b.right = max(b.right, x); b.top = min(b.top, y); b.bottom = max(b.bottom, y); }
+      return b;
+    },
     // p: build progress. rect: screen area the plaza should be framed in. orbit: {az, el} from the pointer.
     render(p, rect, orbit = { az: 0, el: 0 }) {
       const seg = (a, b) => ramp(p, a, b);
