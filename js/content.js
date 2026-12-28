@@ -1,0 +1,113 @@
+// Everything the site says lives here and in index.html (English).
+// To change Spanish copy, edit ES. To add photos, add a line to PROJECTS.
+
+export const CONFIG = {
+  email: 'humberto@swd-construction.com',
+  // To receive requests directly by email, paste the access key from web3forms.com here.
+  // The key is meant to be public: it can only send to the inbox it was created for.
+  // While it is empty, the form prepares an email in the visitor's own email app.
+  formKey: '',
+  formEndpoint: 'https://api.web3forms.com/submit'
+};
+
+export const ES = {
+  'skip': 'Ir a proyectos',
+  'nav.projects': 'Proyectos', 'nav.services': 'Servicios', 'nav.contact': 'Contacto',
+  'cta.bid': 'Solicitar bid', 'cta.projects': 'Ver proyectos',
+  'hero.title': 'Construcción comercial, hecha para durar',
+  'hero.text': 'SWD construye plazas, muros, senderos y cimientos para proyectos comerciales en Georgia. Baja y mira cómo se levanta una.',
+  's1.title': 'Nivelar el terreno', 's1.text': 'Marcamos el trazo, excavamos las zapatas y damos forma a la tierra roja hasta que quede firme.',
+  's2.title': 'Preparar la base', 's2.text': 'Primero va la piedra compactada. Después, la banda de concreto que mantiene cada adoquín en su línea.',
+  's3.title': 'Colocar la piedra', 's3.text': 'Núcleo de bloque y cara de piedra. Los muros bajos rodean la plaza y un muro central la ancla.',
+  's4.title': 'Poner los adoquines', 's4.text': 'Ladrillo en espina de pez, en dos colores, puesto pieza por pieza y cortado para seguir la curva.',
+  's5.title': 'Terminar el entorno', 's5.text': 'Se conecta el sendero, se siembran las jardineras y se instalan los faroles.',
+  'r1': 'Terreno', 'r2': 'Base', 'r3': 'Piedra', 'r4': 'Adoquín', 'r5': 'Entorno',
+  'real.title': 'Esta plaza es real',
+  'real.text': 'Es el Lawrenceville Gateway Trailhead. Arrastra el control para comparar nuestro modelo 3D con la obra en diciembre de 2026.',
+  'real.alt': 'Equipo terminando la plaza de adoquín al atardecer, Lawrenceville Gateway Trailhead',
+  'real.model': 'Modelo 3D', 'real.photo': 'Foto de obra', 'real.slider': 'Comparar modelo 3D y foto de obra',
+  'projects.title': 'Proyectos', 'services.title': 'Lo que construimos',
+  'prev': 'Anterior', 'next': 'Siguiente', 'close': 'Cerrar', 'video': 'Video', 'open': 'Ampliar',
+  'bid.title': 'Mándanos tu proyecto', 'bid.text': 'Cuéntanos el alcance y comparte un enlace a los planos. Tu solicitud le llega directo a nuestro project manager.', 'bid.role': 'Project Manager',
+  'opt': 'opcional', 'f.name': 'Tu nombre', 'f.company': 'Compañía', 'f.email': 'Correo electrónico', 'f.phone': 'Teléfono',
+  'f.project': 'Nombre y lugar del proyecto', 'f.due': 'Fecha límite del bid', 'f.scope': 'Alcance del trabajo', 'f.plans': 'Enlace a los planos', 'f.notes': 'Detalles', 'f.send': 'Enviar solicitud',
+  'e.required': 'Completa este campo.', 'e.email': 'Escribe un correo válido, como nombre@compania.com.', 'e.url': 'Pega el enlace completo, empezando con https://', 'e.sum': 'Revisa los campos marcados.', 'e.net': 'No se pudo enviar. Revisa tu conexión e intenta de nuevo, o escribe a',
+  'done.ready': 'Tu solicitud está lista', 'done.readyText': 'Envíala desde tu correo a humberto@swd-construction.com. Si tu app de correo no se abrió, copia el texto.',
+  'done.sent': 'Solicitud enviada', 'done.sentText': 'Le llegó a humberto@swd-construction.com.',
+  'done.mail': 'Abrir correo', 'done.copy': 'Copiar solicitud', 'done.copied': 'Copiado', 'done.back': 'Editar solicitud',
+  'm.subject': 'Solicitud de bid'
+};
+// English strings that only exist in script
+export const EN = {
+  'video': 'Video', 'open': 'Enlarge',
+  'e.required': 'Fill in this field.', 'e.email': 'Enter a valid email, like name@company.com.', 'e.url': 'Paste the full link, starting with https://', 'e.sum': 'Check the marked fields.', 'e.net': 'The request was not sent. Check your connection and try again, or write to',
+  'done.ready': 'Your request is ready', 'done.readyText': 'Send it from your email to humberto@swd-construction.com. If your email app did not open, copy the text.',
+  'done.sent': 'Request sent', 'done.sentText': 'It went to humberto@swd-construction.com.', 'done.copied': 'Copied',
+  'm.subject': 'Bid request'
+};
+
+const img = (f, en, es) => ({ src: `assets/img/${f}.webp`, sm: `assets/img/${f}-sm.webp`, en, es });
+const vid = (f, en, es) => ({ video: `assets/video/${f}.mp4`, sm: `assets/video/${f}.webp`, en, es });
+
+export const PROJECTS = [
+  {
+    id: 'lawrenceville', name: 'Lawrenceville Gateway Trailhead', place: 'Lawrenceville, Georgia',
+    en: 'A circular plaza where the trail begins: stone seat walls, a center wall and herringbone brick in two colors.',
+    es: 'Una plaza circular donde empieza el sendero: muros bajos de piedra, un muro central y ladrillo en espina de pez en dos colores.',
+    items: [
+      vid('lawrenceville-video-crew', 'Digging in red clay', 'Excavando en tierra roja'),
+      vid('lawrenceville-video-plaza', 'Finished plaza', 'Plaza terminada'),
+      img('lawrenceville-06-entrance', 'Trail entrance', 'Entrada del sendero'),
+      img('lawrenceville-08-stone-corner', 'Stone wall', 'Muro de piedra'),
+      img('lawrenceville-10-cleanup', 'Final cleanup', 'Limpieza final'),
+      vid('lawrenceville-video-pavers', 'Pavers and concrete band', 'Adoquín y banda de concreto'),
+      img('lawrenceville-01-grading', 'Grading', 'Nivelación'),
+      img('lawrenceville-02-base', 'Stone base', 'Base de piedra'),
+      img('lawrenceville-03-setting-pavers', 'Setting pavers', 'Colocando adoquín'),
+      img('lawrenceville-04-herringbone', 'Herringbone brick', 'Ladrillo en espina de pez'),
+      img('lawrenceville-12-wide', 'Plaza from the seat wall', 'Plaza desde el muro bajo')
+    ]
+  },
+  {
+    id: 'peachtree', name: 'Town Center Viewpoint', place: 'Peachtree Corners, Georgia',
+    en: 'A curved concrete overlook built into the hillside, and the walkway that leads to it.',
+    es: 'Un mirador curvo de concreto construido en la ladera y el sendero que llega hasta él.',
+    items: [
+      img('peachtree-09-path', 'Finished path', 'Sendero terminado'),
+      vid('peachtree-video-overlook', 'Site from above', 'La obra desde arriba'),
+      img('peachtree-07-overlook', 'Overlook and walkway', 'Mirador y sendero'),
+      img('peachtree-01-excavation', 'Excavation', 'Excavación'),
+      img('peachtree-02-footing', 'Footing', 'Zapata'),
+      img('peachtree-03-formwork', 'Rebar and formwork', 'Varilla y formaleta'),
+      img('peachtree-04-wall', 'Curved concrete wall', 'Muro curvo de concreto'),
+      img('peachtree-06-slab', 'Fresh slab', 'Losa recién vaciada'),
+      img('peachtree-10-skid-steer', 'Loading soil', 'Cargando tierra'),
+      img('peachtree-11-layout', 'Walkway forms', 'Formaleta del sendero'),
+      img('peachtree-08-sidewalk', 'Sidewalk', 'Acera'),
+      vid('peachtree-video-loading', 'Moving soil', 'Moviendo tierra')
+    ]
+  },
+  {
+    id: 'athens', name: 'Athens Foundation', place: 'Athens, Georgia',
+    en: 'New concrete foundation walls and framing under a raised house.',
+    es: 'Muros de cimentación de concreto y estructura de madera bajo una casa elevada.',
+    items: [
+      img('athens-07-opening', 'Window and door openings', 'Aberturas de ventana y puerta'),
+      vid('athens-video-framing', 'Insulation and framing', 'Aislamiento y estructura'),
+      img('athens-03-corner', 'Foundation wall', 'Muro de cimentación'),
+      img('athens-01-doorway', 'Formed opening', 'Abertura en el muro'),
+      img('athens-05-lifted', 'House raised on cribbing', 'Casa elevada sobre soportes'),
+      img('athens-04-saw', 'Framing station', 'Estación de corte'),
+      img('athens-02-wall', 'Wall detail', 'Detalle del muro')
+    ]
+  }
+];
+
+export const SERVICES = [
+  { id: 'site', img: 'peachtree-10-skid-steer', en: ['Site prep and grading', 'Excavation, trenching, shaping and loading out soil.'], es: ['Preparación y nivelación', 'Excavación, zanjas, nivelación y retiro de tierra.'] },
+  { id: 'concrete', img: 'peachtree-03-formwork', en: ['Concrete', 'Footings, formed walls, slabs and curbs, straight or curved.'], es: ['Concreto', 'Zapatas, muros, losas y bordillos, rectos o curvos.'] },
+  { id: 'pavers', img: 'lawrenceville-10-cleanup', en: ['Brick pavers', 'Herringbone fields, soldier borders and circles, cut to fit.'], es: ['Adoquín de ladrillo', 'Espina de pez, bordes y círculos, cortados a la medida.'] },
+  { id: 'stone', img: 'lawrenceville-11-wall', en: ['Stone walls', 'Seat walls and block walls with a natural stone face.'], es: ['Muros de piedra', 'Muros bajos y muros de bloque con cara de piedra natural.'] },
+  { id: 'walks', img: 'peachtree-08-sidewalk', en: ['Walkways and trails', 'Sidewalks and paths, from the first form board to the finished edge.'], es: ['Aceras y senderos', 'Aceras y caminos, desde la primera formaleta hasta el borde final.'] },
+  { id: 'foundations', img: 'athens-01-doorway', en: ['Foundations and framing', 'Foundation walls, openings, insulation and wood framing.'], es: ['Cimientos y estructura', 'Muros de cimentación, aberturas, aislamiento y estructura de madera.'] }
+];
