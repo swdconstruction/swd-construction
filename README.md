@@ -30,5 +30,6 @@ Then go to http://localhost:8000.
 ## Notes
 
 - The plaza follows the Lawrenceville Gateway Trailhead. Its dimensions were estimated from photos, so it is an illustration, not a survey.
-- Visitors who ask for reduced motion see the finished plaza without the scroll animation. Browsers without WebGL see the site photo.
+- With reduced motion turned on, the plaza still builds on scroll but the camera barely moves and videos wait for a tap. Browsers without WebGL see the site photo.
+- After changing a CSS or JS file, raise the `?v=` number in `index.html` and `js/main.js` so phones do not keep the old copy.
 - three.js (MIT) is included in `js/vendor/`. Anton and Montserrat are under the SIL Open Font License.

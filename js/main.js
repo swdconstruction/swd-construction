@@ -1,4 +1,4 @@
-import { CONFIG, EN, ES, PROJECTS, SERVICES } from './content.js';
+import { CONFIG, EN, ES, PROJECTS, SERVICES } from './content.js?v=2';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -49,7 +49,7 @@ function measure() {
 let quality = 1;
 
 function paint() {
-  const still = document.documentElement.classList.contains('still');   // reduced motion or no WebGL: one finished view
+  const still = document.documentElement.classList.contains('still');   // no WebGL: one finished view
   const p = still ? .85 : Math.min(.9, cur / HOLD * .9);
   const card = still ? 0 : ease(ramp(cur, HOLD, .925)), wipe = still ? 0 : ease(ramp(cur, .935, .985));
   const night = ramp(p, .765, .80);
@@ -65,12 +65,12 @@ function paint() {
   // The camera frames the plaza inside this rectangle: right of the text, then the photo card.
   const wide = W > 900;
   const hb = top.offsetHeight, rb = $('#rail').offsetHeight;
-  const a = wide ? { x: W * .28, y: hb, w: W * .72, h: H - hb - rb } : { x: 0, y: H * .33, w: W, h: H * .67 - rb };
+  const a = wide ? { x: W * .28, y: hb, w: W * .72, h: H - hb - rb } : { x: 0, y: H * .41, w: W, h: H * .59 - rb };
   const c = compare.getBoundingClientRect(), s = stage.getBoundingClientRect();
   const b = { x: c.left - s.left, y: c.top - s.top, w: c.width, h: c.height };
   const rect = { x: mix(a.x, b.x, card), y: mix(a.y, b.y, card), w: mix(a.w, b.w, card), h: mix(a.h, b.h, card) };
   canvas.style.clipPath = card > 0 ? `inset(${b.y * card}px ${(W - b.x - b.w) * card}px ${(H - b.y - b.h) * card}px ${b.x * card}px round ${(wide ? 38 : 28) * Math.min(1, card * 2)}px)` : '';
-  if (plaza && wipe < 1 || dirty) plaza?.render(p, rect, orbit);
+  plaza?.render(p, rect, orbit);
 
   const y = scrollY, over = y < build.offsetHeight - 60 ? (night > .5 || card > .3) : !!$$('.projects,.foot').some(e => { const r = e.getBoundingClientRect(); return r.top < 40 && r.bottom > hb + 2; });
   top.classList.toggle('dark', over);
@@ -89,7 +89,7 @@ function frame(now) {
   if (inView && (dirty || before !== cur || turning)) {
     paint(); dirty = false;
     // drop resolution once if the device cannot keep up
-    if (plaza && before !== cur && ++seen > 12) { slow = slow * .9 + dt * .1; if (slow > .034 && quality > .6) { quality -= .2; slow = .016; seen = 0; measure(); } }
+    if (plaza && before !== cur && ++seen > 12) { slow = slow * .9 + dt * .1; if (slow > .045 && quality > .6) { quality -= .2; slow = .016; seen = 0; measure(); } }
   } else if (!inView && headerY !== scrollY) { headerY = scrollY; paintHeader(); }
 }
 let headerY = -1;
@@ -112,16 +112,15 @@ if (matchMedia('(pointer:fine)').matches && !calm) {
 }
 
 async function startPlaza() {
-  if (calm) document.documentElement.classList.add('still');
   measure(); paint();
   try {
-    const { createPlaza } = await import('./plaza.js');
-    plaza = createPlaza(canvas, { mobile: innerWidth < 900 });
+    const { createPlaza } = await import('./plaza.js?v=2');
+    plaza = createPlaza(canvas, { mobile: innerWidth < 900, calm });
     canvas.addEventListener('webglcontextlost', () => fallback());
     measure(); goal = cur = progress(); paint();
   } catch (e) { console.warn('3D plaza unavailable, showing the photo instead.', e); fallback(); }
 }
-function fallback() { plaza = null; document.documentElement.classList.add('nogl', 'still'); stage.style.setProperty('--dusk', 1); stage.classList.add('night'); dirty = true; }
+function fallback() { plaza = null; document.documentElement.classList.add('nogl', 'still'); stage.style.setProperty('--dusk', 1); stage.classList.add('night'); const h = $('[data-t="hero.text"]'); if (h) { h.dataset.t = 'hero.still'; h.textContent = t('hero.still'); } dirty = true; }
 new ResizeObserver(measure).observe(stage);
 
 /* ---------- projects ---------- */
@@ -152,10 +151,11 @@ function labelCards() {
 const goTo = k => { k = clamp(k, 0, cards.length - 1); const c = cards[k]; reel.scrollTo({ left: c.offsetLeft - (reel.clientWidth - c.offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' }); };
 function turn() {                                        // cards fold away from the center, like photos on a ring
   const mid = reel.scrollLeft + reel.clientWidth / 2; let best = 0, bd = 1e9;
+  const pull = innerWidth < 900 ? -19 : -4;              // on phones the neighbors tuck in closer so the ring reads
   cards.forEach((c, k) => {
     const w = c.offsetWidth, d = (c.offsetLeft + w / 2 - mid) / w, a = Math.abs(d), s = Math.sign(d), f = Math.min(a, 1), far = Math.max(0, a - 1);
     if (a < bd) { bd = a; best = k; }
-    c.style.transform = calm ? '' : `perspective(1300px) translateX(${s * (f * -4 - far * 17)}%) translateZ(${-f * 150 - far * 95}px) rotateY(${-s * (f * 38 + Math.min(far, 2) * 9)}deg)`;
+    c.style.transform = `perspective(1300px) translateX(${s * (f * pull - far * 17)}%) translateZ(${-f * 150 - far * 95}px) rotateY(${-s * (f * 38 + Math.min(far, 2) * 9)}deg)`;
     c.style.zIndex = 50 - Math.round(a * 4); c.style.setProperty('--shade', clamp(a * .26, 0, .66).toFixed(2));
   });
   if (best !== at) {
@@ -182,7 +182,7 @@ let startAt = 0; reel.addEventListener('pointerdown', () => { startAt = at; });
 
 /* ---------- lightbox ---------- */
 const box = $('#box'), media = $('#boxMedia'); let bi = 0;
-function openBox(k) { showBox(k); box.showModal(); document.documentElement.style.overflow = 'hidden'; }
+function openBox(k) { showBox(k); box.showModal(); $('#boxX').focus({ preventScroll: true }); document.documentElement.style.overflow = 'hidden'; }
 function showBox(k) {
   const items = PROJECTS[pi].items; bi = (k + items.length) % items.length; const m = items[bi];
   media.innerHTML = m.video ? `<video src="${m.video}" poster="${m.sm}" controls loop playsinline ${calm ? '' : 'autoplay'} muted></video>` : `<img src="${m.src}" alt="">`;

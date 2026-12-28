@@ -22,8 +22,9 @@ export const ES = {
   's4.title': 'Poner los adoquines', 's4.text': 'Ladrillo en espina de pez, en dos colores, puesto pieza por pieza y cortado para seguir la curva.',
   's5.title': 'Terminar el entorno', 's5.text': 'Se conecta el sendero, se siembran las jardineras y se instalan los faroles.',
   'r1': 'Terreno', 'r2': 'Base', 'r3': 'Piedra', 'r4': 'Adoquín', 'r5': 'Entorno',
-  'real.title': 'Esta plaza es real',
-  'real.text': 'Es el Lawrenceville Gateway Trailhead. Arrastra el control para comparar nuestro modelo 3D con la obra en diciembre de 2026.',
+  'hero.still': 'SWD construye plazas, muros, senderos y cimientos para proyectos comerciales en Georgia.',
+  'real.title': 'Construida en Lawrenceville',
+  'real.text': 'Este es el Lawrenceville Gateway Trailhead. Arrastra el control para comparar el modelo 3D con la obra en diciembre de 2026.',
   'real.alt': 'Equipo terminando la plaza de adoquín al atardecer, Lawrenceville Gateway Trailhead',
   'real.model': 'Modelo 3D', 'real.photo': 'Foto de obra', 'real.slider': 'Comparar modelo 3D y foto de obra',
   'projects.title': 'Proyectos', 'services.title': 'Lo que construimos',
@@ -39,6 +40,7 @@ export const ES = {
 };
 // English strings that only exist in script
 export const EN = {
+  'hero.still': 'SWD builds plazas, walls, walkways and foundations for commercial projects in Georgia.',
   'video': 'Video', 'open': 'Enlarge',
   'e.required': 'Fill in this field.', 'e.email': 'Enter a valid email, like name@company.com.', 'e.url': 'Paste the full link, starting with https://', 'e.sum': 'Check the marked fields.', 'e.net': 'The request was not sent. Check your connection and try again, or write to',
   'done.ready': 'Your request is ready', 'done.readyText': 'Send it from your email to humberto@swd-construction.com. If your email app did not open, copy the text.',

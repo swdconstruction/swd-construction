@@ -339,7 +339,7 @@ function excavator() {
   return { root, house, boom, stick, bucket };
 }
 
-export function createPlaza(canvas, { mobile = false } = {}) {
+export function createPlaza(canvas, { mobile = false, calm = false } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -499,7 +499,9 @@ export function createPlaza(canvas, { mobile = false } = {}) {
 
   // ---- camera path: azimuth, elevation, distance, look height, fov ----
   // The last key reproduces the December 3 sunset photo.
-  const KEYS = [[0, 48, 24, 26.5, .4, 37], [.10, 56, 23, 25, .3, 36], [.24, 72, 30, 20.5, .2, 36], [.38, 92, 36, 18.5, .2, 36], [.50, 112, 15, 13, .5, 38], [.60, 124, 27, 13.5, .3, 38], [.72, 138, 46, 17.5, 0, 38], [.82, 158, 21, 19, .6, 40], [.90, 180, 7.86, 15.14, 1.075, 51], [1, 180, 7.86, 15.14, 1.075, 51]];
+  // With reduced motion the plaza still builds, but the camera barely travels.
+  const KEYS = calm ? [[0, 88, 25, 26, .4, 37], [.30, 98, 27, 24.5, .3, 37], [.50, 114, 24, 23, .3, 37], [.72, 138, 28, 22.5, .2, 37], [.82, 160, 21, 20, .6, 40], [.90, 180, 7.86, 15.14, 1.075, 51], [1, 180, 7.86, 15.14, 1.075, 51]]
+    : [[0, 48, 24, 26.5, .4, 37], [.10, 56, 23, 25, .3, 36], [.24, 72, 30, 20.5, .2, 36], [.38, 92, 36, 18.5, .2, 36], [.50, 112, 15, 13, .5, 38], [.60, 124, 27, 13.5, .3, 38], [.72, 138, 46, 17.5, 0, 38], [.82, 158, 21, 19, .6, 40], [.90, 180, 7.86, 15.14, 1.075, 51], [1, 180, 7.86, 15.14, 1.075, 51]];
   const track = p => {
     let i = 0; while (i < KEYS.length - 2 && p > KEYS[i + 1][0]) i++;
     const a = KEYS[max(0, i - 1)], b = KEYS[i], c = KEYS[i + 1], d = KEYS[min(KEYS.length - 1, i + 2)], h = c[0] - b[0], t = clamp((p - b[0]) / h);
