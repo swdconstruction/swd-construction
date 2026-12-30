@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#232323">
 <link rel="icon" href="assets/brand/swd-icon-primary.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=3">
+<link rel="stylesheet" href="css/site.css?v=4">
 <script type="importmap">{"imports":{"three":"./js/vendor/three.module.min.js"}}</script>
 </head>
 <body>
@@ -134,7 +134,7 @@
       <div class="f"><label for="f-phone"><span data-t="f.phone">Phone</span> <small data-t="opt">optional</small></label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
       <div class="f"><label for="f-project" data-t="f.project">Project name and location</label><input id="f-project" name="project" required></div>
       <div class="f"><label for="f-due"><span data-t="f.due">Bid due date</span> <small data-t="opt">optional</small></label><input id="f-due" name="due" type="date"></div>
-      <fieldset class="f wide"><legend data-t="f.scope">Scope of work</legend><div class="chips" id="chips"></div></fieldset>
+      <fieldset class="f wide"><legend><span data-t="f.scope">Scope of work</span> <small data-t="opt">optional</small></legend><div class="chips" id="chips"></div></fieldset>
       <div class="f wide"><label for="f-plans"><span data-t="f.plans">Link to plans</span> <small data-t="opt">optional</small></label><input id="f-plans" name="plans" type="url" inputmode="url" placeholder="https://"></div>
       <div class="f wide"><label for="f-notes"><span data-t="f.notes">Details</span> <small data-t="opt">optional</small></label><textarea id="f-notes" name="notes" rows="4"></textarea></div>
       <div class="wide send"><button class="btn big" type="submit" data-t="f.send">Send bid request</button><p class="err" id="formErr" role="alert"></p></div>
