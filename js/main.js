@@ -1,4 +1,4 @@
-import { CONFIG, EN, ES, PROJECTS, SERVICES } from './content.js?v=3';
+import { CONFIG, EN, ES, PROJECTS, SERVICES } from './content.js?v=4';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -149,7 +149,7 @@ function openProject(i) {
   cards = $$('.card', reel);
   cards.forEach((c, k) => c.addEventListener('click', () => { if (moved) return; k === at ? openBox(k) : goTo(k); }));
   labelCards();
-  const first = Math.min(2, p.items.length - 1); reel.scrollTo({ left: cards[first].offsetLeft - (reel.clientWidth - cards[first].offsetWidth) / 2, behavior: 'instant' });
+  const first = Math.min(2, (p.items.length - 1) >> 1); reel.scrollTo({ left: cards[first].offsetLeft - (reel.clientWidth - cards[first].offsetWidth) / 2, behavior: 'instant' });
   turn();
 }
 function labelCards() {

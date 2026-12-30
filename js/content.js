@@ -102,6 +102,79 @@ export const PROJECTS = [
       img('athens-04-saw', 'Framing station', 'Estación de corte'),
       img('athens-02-wall', 'Wall detail', 'Detalle del muro')
     ]
+  },
+  {
+    id: 'augusta', cover: 1, name: 'Augusta University', place: 'Augusta, Georgia',
+    en: 'A campus parking lot, from site work to new asphalt and fresh striping.',
+    es: 'Un estacionamiento del campus, desde la preparación del terreno hasta el asfalto nuevo y las líneas pintadas.',
+    items: [
+      img('augusta-02-asphalt', 'New asphalt', 'Asfalto nuevo'),
+      img('augusta-03-striping', 'Striping', 'Líneas pintadas'),
+      img('augusta-01-excavator', 'Site work', 'Preparación del terreno')
+    ]
+  },
+  {
+    id: 'gainesville', cover: 0, name: 'Block Wall', nameEs: 'Muro de bloque', place: 'Gainesville, Georgia',
+    en: 'A tall block wall with a split-stone face and a clean, straight corner.',
+    es: 'Un muro alto de bloque con textura de piedra y una esquina limpia y recta.',
+    items: [
+      img('gainesville-01-wall', 'Wall from the ground', 'El muro desde abajo'),
+      img('gainesville-02-corner', 'Corner detail', 'Detalle de la esquina')
+    ]
+  },
+  {
+    id: 'norcross', cover: 0, name: 'Street Pavers and Concrete', nameEs: 'Adoquín y concreto en calles', place: 'Norcross, Georgia',
+    en: 'Brick pavers set piece by piece at night, and concrete poured along the street.',
+    es: 'Adoquín de ladrillo colocado pieza por pieza de noche y concreto vaciado junto a la calle.',
+    items: [
+      img('norcross-01-pavers', 'Setting pavers at night', 'Colocando adoquín de noche'),
+      img('norcross-02-pour', 'Concrete pour', 'Vaciado de concreto')
+    ]
+  },
+  {
+    id: 'suwanee', cover: 0, name: 'Park Path and Stairs', nameEs: 'Sendero y escaleras del parque', place: 'Suwanee, Georgia',
+    en: 'A curved concrete path through the park and a set of concrete stairs.',
+    es: 'Un sendero curvo de concreto en el parque y unas escaleras de concreto.',
+    items: [
+      img('suwanee-01-path', 'Curved path', 'Sendero curvo'),
+      img('suwanee-03-stairs', 'Concrete stairs', 'Escaleras de concreto')
+    ]
+  },
+  {
+    id: 'cobb', cover: 0, name: 'Creek Wall', nameEs: 'Muro del arroyo', place: 'Cobb County, Georgia',
+    en: 'A long concrete wall formed and poured along a creek.',
+    es: 'Un muro largo de concreto, formado y vaciado a lo largo de un arroyo.',
+    items: [
+      img('cobb-01-creek-wall', 'Finished section', 'Tramo terminado'),
+      img('cobb-02-pour', 'Fresh concrete in the forms', 'Concreto fresco en la formaleta')
+    ]
+  },
+  {
+    id: 'covington', cover: 0, name: 'Concrete Steps and Ramp', nameEs: 'Escalones y rampa de concreto', place: 'Covington, Georgia',
+    en: 'New concrete steps, and a ramp and walkway that lead to the building.',
+    es: 'Escalones nuevos de concreto, y una rampa y acera que llevan al edificio.',
+    items: [
+      img('covington-01-steps', 'Concrete steps', 'Escalones de concreto'),
+      img('covington-02-ramp', 'Ramp and walkway', 'Rampa y acera')
+    ]
+  },
+  {
+    id: 'charlotte', cover: 0, name: 'Retaining Wall', nameEs: 'Muro de contención', place: 'Charlotte, North Carolina',
+    en: 'A block retaining wall that holds back a red clay slope, from the first course up.',
+    es: 'Un muro de contención de bloque que sostiene una ladera de tierra roja, desde la primera hilada.',
+    items: [
+      img('charlotte-01-wall', 'Wall going up', 'El muro en construcción'),
+      img('charlotte-02-first-course', 'First course of block', 'Primera hilada de bloque')
+    ]
+  },
+  {
+    id: 'sebring', cover: 0, name: 'Storefront Demolition', nameEs: 'Demolición de fachada', place: 'Sebring, Florida',
+    en: 'Selective demolition at the front of a commercial building.',
+    es: 'Demolición selectiva en la fachada de un edificio comercial.',
+    items: [
+      img('sebring-01-demolition', 'Working on the entrance', 'Trabajo en la entrada'),
+      vid('sebring-video-demolition', 'Taking down the canopy', 'Retirando la marquesina')
+    ]
   }
 ];
 
