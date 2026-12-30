@@ -28,7 +28,7 @@ export const ES = {
   'real.alt': 'Equipo terminando la plaza de adoquín al atardecer, Lawrenceville Gateway Trailhead',
   'real.model': 'Modelo 3D', 'real.photo': 'Foto de obra', 'real.slider': 'Comparar modelo 3D y foto de obra',
   'projects.title': 'Proyectos', 'services.title': 'Lo que construimos',
-  'prev': 'Anterior', 'next': 'Siguiente', 'close': 'Cerrar', 'video': 'Video', 'open': 'Ampliar',
+  'prev': 'Anterior', 'next': 'Siguiente', 'close': 'Cerrar', 'video': 'Video', 'open': 'Ampliar', 'more': 'Ver los # proyectos',
   'bid.title': 'Mándanos tu proyecto', 'bid.text': 'Cuéntanos el alcance y comparte un enlace a los planos. Tu solicitud le llega directo a nuestro project manager.', 'bid.role': 'Project Manager',
   'opt': 'opcional', 'f.name': 'Tu nombre', 'f.company': 'Compañía', 'f.email': 'Correo electrónico', 'f.phone': 'Teléfono',
   'f.project': 'Nombre y lugar del proyecto', 'f.due': 'Fecha límite del bid', 'f.scope': 'Alcance del trabajo', 'f.plans': 'Enlace a los planos', 'f.notes': 'Detalles', 'f.send': 'Enviar solicitud',
@@ -41,7 +41,7 @@ export const ES = {
 // English strings that only exist in script
 export const EN = {
   'hero.still': 'SWD builds plazas, walls, walkways and foundations for commercial projects in Georgia.',
-  'video': 'Video', 'open': 'Enlarge',
+  'video': 'Video', 'open': 'Enlarge', 'more': 'Show all # projects',
   'e.required': 'Fill in this field.', 'e.email': 'Enter a valid email, like name@company.com.', 'e.url': 'Paste the full link, starting with https://', 'e.sum': 'Check the marked fields.', 'e.net': 'The request was not sent. Check your connection and try again, or write to',
   'done.ready': 'Your request is ready', 'done.readyText': 'Send it from your email to humberto@swd-construction.com. If your email app did not open, copy the text.',
   'done.sent': 'Request sent', 'done.sentText': 'It went to humberto@swd-construction.com.', 'done.copied': 'Copied',
@@ -120,6 +120,16 @@ export const PROJECTS = [
     ]
   },
   {
+    id: 'brew-calhoun', cover: 1, name: '7 Brew Calhoun', place: 'Calhoun, Georgia',
+    en: 'A drive-thru coffee shop built from the ground up, from the site work to the finished building.',
+    es: 'Una cafetería con servicio para autos, construida desde cero: del terreno al edificio terminado.',
+    items: [
+      img('brew-calhoun-01-front', 'Drive-thru window', 'Ventana de servicio'),
+      img('brew-calhoun-03-corner', 'Entrance and parking', 'Entrada y estacionamiento'),
+      img('brew-calhoun-02-side', 'Finished building', 'Edificio terminado')
+    ]
+  },
+  {
     id: 'gainesville', cover: 2, name: 'Block Wall', nameEs: 'Muro de bloque', place: 'Gainesville, Georgia',
     en: 'A tall block wall with a split-stone face and a clean, straight corner.',
     es: 'Un muro alto de bloque con textura de piedra y una esquina limpia y recta.',
@@ -131,6 +141,46 @@ export const PROJECTS = [
       img('gainesville-05-side', 'Stepped end of the wall', 'Extremo escalonado del muro'),
       img('gainesville-06-geogrid', 'Block, gravel and geogrid', 'Bloque, grava y geomalla'),
       img('gainesville-07-first-courses', 'First courses', 'Primeras hiladas')
+    ]
+  },
+  {
+    id: 'pelham', cover: 2, name: 'Poured Concrete Wall', nameEs: 'Muro de concreto', place: 'Pelham, Georgia',
+    en: 'A long retaining wall, from the cut in red clay to the rebar, the forms and the pour.',
+    es: 'Un muro de contención largo: del corte en tierra roja al acero, la formaleta y el vaciado.',
+    items: [
+      img('pelham-01-cut', 'Cutting the bank', 'Cortando el terreno'),
+      img('pelham-02-rebar', 'Footing rebar', 'Acero de la zapata'),
+      img('pelham-03-wall', 'Finished wall', 'Muro terminado'),
+      img('pelham-04-length', 'Forms removed', 'Sin formaletas'),
+      img('pelham-05-footing', 'Pouring the footing', 'Vaciando la zapata'),
+      img('pelham-06-forms', 'Forms standing', 'Formaletas en pie'),
+      img('pelham-07-pour', 'Filling the forms', 'Llenando la formaleta'),
+      img('pelham-08-top', 'Top of the wall', 'Corona del muro'),
+      img('pelham-09-crew', 'Crew on the rebar', 'Equipo en el acero')
+    ]
+  },
+  {
+    id: 'canton', cover: 2, name: 'Wall Between Homes', nameEs: 'Muro entre viviendas', place: 'Canton, Georgia',
+    en: 'An old timber wall replaced with a block retaining wall, drainage and stone caps.',
+    es: 'Un muro viejo de madera reemplazado por uno de bloque, con drenaje y remate de piedra.',
+    items: [
+      img('canton-01-before', 'Old timber wall', 'Muro viejo de madera'),
+      img('canton-02-drain', 'Old drain pipe out', 'Tubería vieja retirada'),
+      img('canton-03-finished', 'Finished wall', 'Muro terminado'),
+      img('canton-06-blocks', 'Block courses going up', 'Hiladas de bloque'),
+      img('canton-07-pipe', 'Drain behind the wall', 'Drenaje detrás del muro'),
+      img('canton-08-top', 'Straight from end to end', 'Recto de punta a punta')
+    ]
+  },
+  {
+    id: 'brooks', cover: 1, name: 'Town Street Medians', nameEs: 'Medianas en calles', place: 'Brooks, Georgia',
+    en: 'Raised concrete medians, poured and colored in the middle of town.',
+    es: 'Medianas de concreto, vaciadas y con color, en el centro del pueblo.',
+    items: [
+      img('brooks-01-truck', 'Truck on site', 'Camión en la obra'),
+      img('brooks-03-pour', 'Pouring the median', 'Vaciando la mediana'),
+      img('brooks-02-finishing', 'Finishing the edge', 'Terminando el borde'),
+      img('brooks-04-color', 'Color on fresh concrete', 'Color sobre concreto fresco')
     ]
   },
   {
@@ -148,6 +198,34 @@ export const PROJECTS = [
     ]
   },
   {
+    id: 'ross', cover: 2, name: 'Ross Dress for Less', place: 'Jonesboro, Georgia',
+    en: 'An empty commercial space turned into a store: slab sections, bollards and formed walls.',
+    es: 'Un local vacío convertido en tienda: tramos de losa, bolardos y muros formados.',
+    items: [
+      img('ross-01-storefront', 'The building before', 'El edificio antes'),
+      img('ross-02-forms', 'Wall forms', 'Formaletas del muro'),
+      img('ross-03-bollards', 'Row of bollards', 'Fila de bolardos'),
+      img('ross-04-footings', 'Set in concrete', 'Fijos en concreto'),
+      img('ross-05-bollard', 'New bollard', 'Bolardo nuevo'),
+      img('ross-06-slab', 'Slab section', 'Tramo de losa')
+    ]
+  },
+  {
+    id: 'ruralking', cover: 2, name: 'Rural King', place: 'Brunswick, Georgia',
+    en: 'Demolition and concrete leveling inside a large store, floor section by floor section.',
+    es: 'Demolición y nivelación de concreto dentro de una tienda grande, tramo por tramo.',
+    items: [
+      img('ruralking-01-opened', 'Floor opened', 'Piso abierto'),
+      img('ruralking-02-corner', 'Old floor out', 'Piso viejo retirado'),
+      img('ruralking-03-poured', 'New section poured', 'Tramo nuevo vaciado'),
+      img('ruralking-04-patch', 'Leveled with the floor', 'Nivelado con el piso'),
+      img('ruralking-05-warehouse', 'Finished sections', 'Tramos terminados'),
+      img('ruralking-06-doorway', 'Doorway leveled', 'Paso de puerta nivelado'),
+      img('ruralking-07-new-corner', 'New corner slab', 'Losa nueva en la esquina'),
+      img('ruralking-08-debris', 'Concrete hauled out', 'Concreto retirado')
+    ]
+  },
+  {
     id: 'suwanee', cover: 2, name: 'Park Path and Stairs', nameEs: 'Sendero y escaleras del parque', place: 'Suwanee, Georgia',
     en: 'A curved concrete path through the park and a set of concrete stairs.',
     es: 'Un sendero curvo de concreto en el parque y unas escaleras de concreto.',
@@ -158,6 +236,19 @@ export const PROJECTS = [
       img('suwanee-06-finishing', 'Finishing the path', 'Acabado del sendero'),
       img('suwanee-04-stair-forms', 'Stair forms and rebar', 'Formaleta y varilla de la escalera'),
       img('suwanee-07-footing', 'Footing', 'Zapata')
+    ]
+  },
+  {
+    id: 'mavis-dothan', cover: 2, name: 'Mavis Tire Dothan', place: 'Dothan, Alabama',
+    en: 'Grading, base and asphalt paving for a new tire and service center.',
+    es: 'Nivelación, base y asfalto para un nuevo centro de llantas y servicio.',
+    items: [
+      img('mavis-dothan-01-base', 'Base in place', 'Base lista'),
+      img('mavis-dothan-02-grading', 'Drive before paving', 'Entrada antes de pavimentar'),
+      img('mavis-dothan-03-lot', 'Asphalt in place', 'Asfalto colocado'),
+      img('mavis-dothan-04-drive', 'Side drive and curb', 'Entrada lateral y bordillo'),
+      img('mavis-dothan-05-roller', 'Compacting the surface', 'Compactando la superficie'),
+      img('mavis-dothan-06-shade', 'Ready for asphalt', 'Listo para el asfalto')
     ]
   },
   {
@@ -186,6 +277,18 @@ export const PROJECTS = [
     ]
   },
   {
+    id: 'tyrone', cover: 2, name: 'Gabion Wall', nameEs: 'Muro de gaviones', place: 'Tyrone, Georgia',
+    en: 'Stone-filled wire baskets, stacked in steps to hold the slope.',
+    es: 'Canastas de malla rellenas de piedra, apiladas en escalones para sostener la ladera.',
+    items: [
+      img('tyrone-01-stone', 'Stone delivered', 'Piedra en la obra'),
+      img('tyrone-02-basket', 'Wire basket', 'Canasta de malla'),
+      img('tyrone-03-wall', 'Stacked in steps', 'Apilado en escalones'),
+      img('tyrone-04-gravel', 'Gravel at the slope', 'Grava junto a la ladera'),
+      img('tyrone-05-crew', 'Crew at the cut', 'Equipo en el corte')
+    ]
+  },
+  {
     id: 'charlotte', cover: 2, name: 'Retaining Wall', nameEs: 'Muro de contención', place: 'Charlotte, North Carolina',
     en: 'A block retaining wall that holds back a red clay slope, from the first course up.',
     es: 'Un muro de contención de bloque que sostiene una ladera de tierra roja, desde la primera hilada.',
@@ -196,6 +299,92 @@ export const PROJECTS = [
       img('charlotte-02-first-course', 'First course of block', 'Primera hilada de bloque'),
       img('charlotte-04-base', 'Starting the wall line', 'Inicio de la línea del muro'),
       img('charlotte-05-old-wall', 'Clearing the old timber', 'Retirando la madera vieja')
+    ]
+  },
+  {
+    id: 'mavis-florence', cover: 2, name: 'Mavis Tire Florence', place: 'Florence, South Carolina',
+    en: 'Sidewalks, curbs and slabs, formed and poured around a new building.',
+    es: 'Aceras, bordillos y losas, formados y vaciados alrededor de un edificio nuevo.',
+    items: [
+      img('mavis-florence-01-gutter', 'Curb and gutter', 'Bordillo y cuneta'),
+      img('mavis-florence-02-curve', 'Curved curb', 'Bordillo curvo'),
+      img('mavis-florence-03-curb', 'Curb around the building', 'Bordillo junto al edificio'),
+      img('mavis-florence-04-sidewalk', 'New sidewalk', 'Acera nueva'),
+      img('mavis-florence-05-corner', 'Corner sidewalk', 'Acera en la esquina'),
+      img('mavis-florence-06-slab', 'Slab for the enclosure', 'Losa del cuarto de servicio')
+    ]
+  },
+  {
+    id: 'brew-milledgeville', cover: 2, name: '7 Brew Milledgeville', place: 'Milledgeville, Georgia',
+    en: 'Demolition of the old pavement, then formed and poured slabs for a new coffee shop.',
+    es: 'Demolición del pavimento viejo y losas nuevas, formadas y vaciadas, para una cafetería.',
+    items: [
+      img('brew-milledgeville-01-rubble', 'Old concrete out', 'Concreto viejo retirado'),
+      img('brew-milledgeville-02-truck', 'Pour day', 'Día de vaciado'),
+      img('brew-milledgeville-03-slab', 'Building slab', 'Losa del edificio'),
+      img('brew-milledgeville-04-two-slabs', 'Two slabs, one pour', 'Dos losas, un vaciado'),
+      img('brew-milledgeville-05-anchors', 'Anchor bolts in place', 'Pernos de anclaje'),
+      img('brew-milledgeville-06-demolition', 'Site before the pour', 'Terreno antes del vaciado')
+    ]
+  },
+  {
+    id: 'brew-sharpsburg', cover: 2, name: '7 Brew Sharpsburg', place: 'Sharpsburg, Georgia',
+    en: 'Site work, framing, a new asphalt turning lane and a finished dumpster enclosure.',
+    es: 'Terreno, estructura de madera, un carril de giro nuevo en asfalto y el cuarto de basura terminado.',
+    items: [
+      img('brew-sharpsburg-01-site', 'Site graded', 'Terreno nivelado'),
+      img('brew-sharpsburg-02-framing', 'Framing starts', 'Empieza la estructura'),
+      img('brew-sharpsburg-03-lane', 'New turning lane', 'Carril de giro nuevo'),
+      img('brew-sharpsburg-04-striping', 'Asphalt and striping', 'Asfalto y rayado'),
+      img('brew-sharpsburg-05-enclosure', 'Dumpster enclosure', 'Cuarto de basura'),
+      img('brew-sharpsburg-06-snow', 'Framing in the snow', 'Estructura bajo la nieve')
+    ]
+  },
+  {
+    id: 'wellsfargo', cover: 1, name: 'Wells Fargo', place: 'Brunswick, Georgia',
+    en: 'A new asphalt parking lot with fresh striping, ready before opening day.',
+    es: 'Un estacionamiento nuevo de asfalto con rayado, listo antes de la apertura.',
+    items: [
+      img('wellsfargo-01-lot', 'New asphalt', 'Asfalto nuevo'),
+      img('wellsfargo-03-branch', 'Lot at the branch', 'Frente a la sucursal'),
+      img('wellsfargo-02-spaces', 'Parking spaces', 'Espacios marcados')
+    ]
+  },
+  {
+    id: 'stives', cover: 2, name: 'St. Ives Golf Cart Path', nameEs: 'Sendero de golf St. Ives', place: 'Johns Creek, Georgia',
+    en: 'A worn cart path taken out and poured again in concrete, under the trees.',
+    es: 'Un sendero gastado, retirado y vaciado de nuevo en concreto, bajo los árboles.',
+    items: [
+      img('stives-01-before', 'Old path', 'Sendero viejo'),
+      img('stives-02-demolition', 'Taking it out', 'Retirando el concreto'),
+      img('stives-03-path', 'Finished path', 'Sendero terminado'),
+      img('stives-04-shade', 'Under the trees', 'Bajo los árboles'),
+      img('stives-05-curve', 'Curve in concrete', 'Curva en concreto'),
+      img('stives-06-pour', 'Fresh pour', 'Concreto fresco')
+    ]
+  },
+  {
+    id: 'sandysprings', cover: 1, name: 'Steel Beam Repair', nameEs: 'Reparación de viga', place: 'Sandy Springs, Georgia',
+    en: 'A careful repair of the metal beams under a raised walkway, next to a glass building.',
+    es: 'Reparación cuidadosa de las vigas metálicas de una pasarela, junto a un edificio de vidrio.',
+    items: [
+      img('sandysprings-01-deck', 'Deck opened', 'Piso abierto'),
+      img('sandysprings-03-building', 'The building', 'El edificio'),
+      img('sandysprings-02-access', 'Scaffold below', 'Andamio debajo'),
+      img('sandysprings-04-beam', 'Beam exposed', 'Viga expuesta')
+    ]
+  },
+  {
+    id: 'mavis-sc', cover: 2, name: 'Mavis Tire South Carolina', nameEs: 'Mavis Tire Carolina del Sur', place: 'South Carolina',
+    en: 'Curbs, stone base and grading, ready for the asphalt.',
+    es: 'Bordillos, base de piedra y nivelación, listos para el asfalto.',
+    items: [
+      img('mavis-sc-01-base', 'Stone base going in', 'Colocando la base'),
+      img('mavis-sc-02-crew', 'Curb and compaction', 'Bordillo y compactación'),
+      img('mavis-sc-03-bays', 'Base up to the bays', 'Base hasta las puertas'),
+      img('mavis-sc-04-drive', 'Entrance drive', 'Entrada'),
+      img('mavis-sc-05-trucks', 'Trucks on site', 'Camiones en la obra'),
+      img('mavis-sc-06-evening', 'Ready for asphalt', 'Listo para el asfalto')
     ]
   },
   {

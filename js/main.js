@@ -1,4 +1,4 @@
-import { CONFIG, EN, ES, PROJECTS, SERVICES } from './content.js?v=5';
+import { CONFIG, EN, ES, PROJECTS, SERVICES } from './content.js?v=6';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -139,8 +139,12 @@ const nameOf = p => (lang === 'es' && p.nameEs) || p.name;
 tabs.innerHTML = PROJECTS.map((p, i) => `<button type="button" role="tab" id="tab-${p.id}" aria-controls="reel" aria-selected="${!i}" tabindex="${i ? -1 : 0}"><img src="${p.items[p.cover].sm}" alt="" loading="lazy"><span></span></button>`).join('');
 $$('button', tabs).forEach((b, i, all) => {
   b.addEventListener('click', () => { openProject(i); toGallery(); });
-  b.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); const n = (i + d + all.length) % all.length; openProject(n); all[n].focus(); } });
+  b.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); const n = (i + d + all.length) % all.length; if (!all[n].offsetParent) showAll(); openProject(n); all[n].focus(); } });
 });
+// The list starts short; the button under it brings in the rest.
+const more = $('#more');
+function showAll() { tabs.classList.add('all'); more.hidden = true; }
+more.addEventListener('click', () => { const next = $$('button', tabs).find(b => !b.offsetParent); showAll(); if (next) next.focus({ preventScroll: true }); });
 function openProject(i) {
   pi = i; at = -1; const p = PROJECTS[i];
   $$('button', tabs).forEach((b, k) => { b.setAttribute('aria-selected', String(k === i)); b.tabIndex = k === i ? 0 : -1; });
@@ -153,14 +157,15 @@ function openProject(i) {
   turn();
 }
 // On phones the project buttons fill the screen, so a tap also brings the gallery into view.
+// With the full list open on a computer, the page moves just enough to show the whole photo.
 function toGallery() {
-  if (innerWidth > 900) return;
+  if (innerWidth > 900) { if (tabs.classList.contains('all')) reel.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); return; }
   const room = innerHeight - top.offsetHeight, y = reel.getBoundingClientRect().top + scrollY - top.offsetHeight - Math.max(0, Math.min(24, room - reel.offsetHeight));
   scrollTo({ top: y, behavior: calm ? 'auto' : 'smooth' });
 }
 function labelCards() {
   const p = PROJECTS[pi]; if (!cards.length) return;
-  $$('button span', tabs).forEach((s, i) => { s.textContent = nameOf(PROJECTS[i]); });
+  $$('button span', tabs).forEach((s, i) => { s.textContent = nameOf(PROJECTS[i]); }); more.textContent = t('more').replace('#', PROJECTS.length);
   cards.forEach((c, k) => { const m = p.items[k]; $('b', c).textContent = m[lang]; $('img', c).alt = m[lang]; c.setAttribute('aria-label', m.video ? `${m[lang]} (${t('video').toLowerCase()})` : m[lang]); });
   about.innerHTML = `<strong></strong><span></span><p></p>`;
   $('strong', about).textContent = nameOf(p); $('span', about).textContent = p.place; $('p', about).textContent = p[lang];
