@@ -138,7 +138,7 @@ const CAMERA = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5.5" 
 const nameOf = p => (lang === 'es' && p.nameEs) || p.name;
 tabs.innerHTML = PROJECTS.map((p, i) => `<button type="button" role="tab" id="tab-${p.id}" aria-controls="reel" aria-selected="${!i}" tabindex="${i ? -1 : 0}"><img src="${p.items[p.cover].sm}" alt="" loading="lazy"><span></span></button>`).join('');
 $$('button', tabs).forEach((b, i, all) => {
-  b.addEventListener('click', () => openProject(i));
+  b.addEventListener('click', () => { openProject(i); toGallery(); });
   b.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); const n = (i + d + all.length) % all.length; openProject(n); all[n].focus(); } });
 });
 function openProject(i) {
@@ -151,6 +151,12 @@ function openProject(i) {
   labelCards();
   const first = Math.min(2, (p.items.length - 1) >> 1); reel.scrollTo({ left: cards[first].offsetLeft - (reel.clientWidth - cards[first].offsetWidth) / 2, behavior: 'instant' });
   turn();
+}
+// On phones the project buttons fill the screen, so a tap also brings the gallery into view.
+function toGallery() {
+  if (innerWidth > 900) return;
+  const room = innerHeight - top.offsetHeight, y = reel.getBoundingClientRect().top + scrollY - top.offsetHeight - Math.max(0, Math.min(24, room - reel.offsetHeight));
+  scrollTo({ top: y, behavior: calm ? 'auto' : 'smooth' });
 }
 function labelCards() {
   const p = PROJECTS[pi]; if (!cards.length) return;
