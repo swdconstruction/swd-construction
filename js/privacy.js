@@ -1,4 +1,4 @@
-import { CONFIG } from './content.js?v=8';
+import { CONFIG } from './content.js?v=9';
 
 const buttons = document.querySelectorAll('.lang button');
 
