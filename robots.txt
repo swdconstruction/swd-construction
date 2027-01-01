@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://swdconstruction.github.io/swd-construction/sitemap.xml

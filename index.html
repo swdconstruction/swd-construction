@@ -3,15 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SWD Construction</title>
-<meta name="description" content="SWD builds plazas, walls, walkways and foundations for commercial projects in Georgia. Request a bid.">
-<meta property="og:title" content="SWD Construction">
-<meta property="og:description" content="Commercial construction in Georgia. Site prep, concrete, pavers and stone.">
+<title>SWD Construction | Commercial Concrete, Pavers and Site Work</title>
+<meta name="description" content="SWD builds plazas, retaining walls, walkways, parking lots and foundations for commercial projects in Georgia and nearby states. See the work and request a bid.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SWD Construction">
+<meta property="og:title" content="SWD Construction: commercial construction, built to last">
+<meta property="og:description" content="Site prep, concrete, pavers, stone walls and foundations. See the projects and request a bid.">
+<meta property="og:image" content="https://swdconstruction.github.io/swd-construction/assets/brand/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SWD Construction logo beside a finished brick and stone plaza">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#232323">
-<link rel="icon" href="assets/brand/swd-icon-primary.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=5">
-<script type="importmap">{"imports":{"three":"./js/vendor/three.module.min.js"}}</script>
+<link rel="preload" href="assets/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css?v=6">
+<link rel="modulepreload" href="js/content.js?v=7">
+<link rel="modulepreload" href="js/plaza.js?v=4">
+<link rel="modulepreload" href="js/vendor/three.min.js">
 </head>
 <body>
 <a class="skip" href="#projects" data-t="skip">Skip to projects</a>
@@ -75,7 +88,10 @@
         <p class="acts"><a class="btn" href="#projects" data-t="cta.projects">See our projects</a></p>
       </div>
       <div class="compare" id="compare">
-        <img src="assets/img/lawrenceville-05-sunset.webp" width="1024" height="768" alt="Crew finishing the paver plaza at sunset, Lawrenceville Gateway Trailhead" data-ta="real.alt">
+        <picture>
+          <source srcset="assets/img/lawrenceville-05-sunset.avif" type="image/avif">
+          <img src="assets/img/lawrenceville-05-sunset.webp" width="1024" height="768" decoding="async" fetchpriority="low" alt="Crew finishing the paver plaza at sunset, Lawrenceville Gateway Trailhead" data-ta="real.alt">
+        </picture>
         <span class="pill left" data-t="real.model">3D model</span><span class="pill right" data-t="real.photo">Site photo</span>
         <i class="cut" aria-hidden="true"></i>
         <input type="range" id="cut" min="0" max="100" value="50" aria-label="Compare 3D model and site photo" data-tl="real.slider">
@@ -138,12 +154,12 @@
       <fieldset class="f wide"><legend><span data-t="f.scope">Scope of work</span> <small data-t="opt">optional</small></legend><div class="chips" id="chips"></div></fieldset>
       <div class="f wide"><label for="f-plans"><span data-t="f.plans">Link to plans</span> <small data-t="opt">optional</small></label><input id="f-plans" name="plans" type="url" inputmode="url" placeholder="https://"></div>
       <div class="f wide"><label for="f-notes"><span data-t="f.notes">Details</span> <small data-t="opt">optional</small></label><textarea id="f-notes" name="notes" rows="4"></textarea></div>
-      <div class="wide send"><button class="btn big" type="submit" data-t="f.send">Send bid request</button><p class="err" id="formErr" role="alert"></p></div>
+      <div class="wide send"><button class="btn big" type="submit" data-t="f.send">Send bid request</button><a class="note" href="privacy.html" data-t="f.privacy">How we use your information</a><p class="err" id="formErr" role="alert"></p></div>
     </form>
     <div class="done" id="done" hidden tabindex="-1">
       <h3 id="doneTitle"></h3><p id="doneText"></p>
       <pre id="doneBody"></pre>
-      <p class="acts"><a class="btn" id="doneMail" href="#bid" data-t="done.mail">Open email app</a><button class="btn line" type="button" id="doneCopy" data-t="done.copy">Copy request</button><button class="btn line" type="button" id="doneBack" data-t="done.back">Edit request</button></p>
+      <p class="acts" id="doneActions"><a class="btn" id="doneMail" href="#bid" data-t="done.mail">Open email app</a><button class="btn line" type="button" id="doneCopy" data-t="done.copy">Copy request</button><button class="btn line" type="button" id="doneBack" data-t="done.back">Edit request</button></p>
     </div>
   </div>
 </section>
@@ -158,9 +174,14 @@
       <li><a href="mailto:humberto@swd-construction.com">humberto@swd-construction.com</a></li>
       <li><a href="https://www.instagram.com/swd_construction/" rel="noopener" target="_blank">@swd_construction</a></li>
     </ul>
-    <small>© <span id="year">2026</span> SWD Construction</small>
+    <small><span>© <span id="year">2027</span> SWD Construction</span> <a href="privacy.html" data-t="foot.privacy">Privacy</a></small>
   </div>
 </footer>
+
+<div class="bar" id="bar">
+  <a class="btn line" href="tel:+14702947300" data-t="cta.call">Call</a>
+  <a class="btn" href="#bid" data-t="cta.bid">Request a bid</a>
+</div>
 
 <dialog class="box" id="box" aria-labelledby="boxCap">
   <div id="boxMedia"></div>
@@ -170,6 +191,6 @@
   <button type="button" class="nav n" id="boxN" aria-label="Next" data-tl="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
 </dialog>
 
-<script type="module" src="js/main.js?v=7"></script>
+<script type="module" src="js/main.js?v=8"></script>
 </body>
 </html>
