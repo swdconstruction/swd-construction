@@ -1,4 +1,4 @@
-import { CONFIG, EN, ES, PROJECTS, SERVICES } from './content.js?v=7';
+import { CONFIG, EN, ES, PROJECTS, SERVICES } from './content.js?v=8';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -87,23 +87,29 @@ function paintChrome() {
 const build = $('.build');
 const stage = $('.stage');
 const canvas = $('#plaza');
-const steps = $$('.step').map(el => ({ el, from: +el.dataset.from, to: +el.dataset.to }));
+const steps = $$('.step');
 const railBar = $('#rail');
 const rail = $$('button', railBar);
 const real = $('#real');
 const compare = $('#compare');
 const cut = $('#cut');
+const onward = $('#onward');
 
-const BUILT = 0.84; // share of the scroll spent building; the rest reveals the photo
-const LAST = 0.9; // plaza progress when everything is in place
-const STAGES = [0.06, 0.25, 0.4, 0.575, 0.76, LAST];
+// One scroll, swipe or key press moves to the next stop, and that part of the build plays by itself.
+// Values are plaza progress. At BUILT everything is in place; past it the photo comparison opens.
+const STOPS = [0, 0.25, 0.4, 0.58, 0.77, 0.9, 1.06];
+const LAST = STOPS.length - 1;
+const BUILT = 0.9;
+const NIGHT = [0.77, 0.8];
 
-const view = { w: 0, h: 0, bar: 0, start: 0, span: 1, end: 0, frame: null, intro: null, card: null };
+const view = { w: 0, h: 0, bar: 0, start: 0, span: 1, gap: 0, end: 0, frame: null, intro: null, card: null };
 const orbit = { az: 0, el: 0, toAz: 0, toEl: 0, drag: null };
 let plaza = null;
 let quality = 1;
+let stop = 0;
 let pos = 0;
 let speed = 0;
+const play = { from: 0, to: 0, speed: 0, at: 0, time: 0 };
 let enter = 0;
 let enterAt = 0;
 let dirty = true;
@@ -118,6 +124,11 @@ function measure() {
   view.start = build.offsetTop;
   view.end = build.offsetTop + build.offsetHeight;
   view.span = Math.max(1, build.offsetHeight - view.h);
+  const gap = view.span / LAST;
+  const moved = Math.abs(gap - view.gap) > 1;
+  const wasPinned = moved && view.gap && isPinned(view.gap);
+  view.gap = gap;
+  if (wasPinned) scrollToStop();
   const { w, h } = view;
   const foot = railBar.offsetHeight;
   const stacked = isPhone() && !isSideways();
@@ -138,7 +149,7 @@ function measure() {
 function belowButtons(foot) {
   const f = view.frame;
   const box = plaza.extent(0, f);
-  const first = steps[0].el;
+  const first = steps[0];
   const y = first.offsetTop + first.offsetHeight + 16;
   const room = view.h - foot - 6 - y;
   const k = clamp(
@@ -162,22 +173,29 @@ const blend = (a, b, k) => ({
 });
 
 function paint() {
-  const p = flat ? 0.85 : Math.min(LAST, (pos / BUILT) * LAST);
-  const card = flat ? 0 : ease(ramp(pos, BUILT, 0.925));
-  const wipe = flat ? 0 : ease(ramp(pos, 0.935, 0.985));
-  const night = ramp(p, 0.765, 0.8);
+  const p = flat ? 0.85 : Math.min(BUILT, pos);
+  const card = flat ? 0 : ease(ramp(pos, BUILT, 0.99));
+  const wipe = flat ? 0 : ease(ramp(pos, 0.99, STOPS[LAST]));
+  const night = ramp(p, ...NIGHT);
+  const isNight = night > 0.5;
 
   stage.style.setProperty('--dusk', night.toFixed(3));
   stage.style.setProperty('--card', card.toFixed(3));
-  stage.classList.toggle('night', night > 0.5);
+  stage.classList.toggle('night', isNight);
   stage.classList.toggle('framed', card > 0);
-  steps.forEach((s, i) => s.el.classList.toggle('on', flat ? !i : p >= s.from && p < s.to && card < 0.05));
-  rail.forEach((b, i) => {
-    b.style.setProperty('--f', ramp(p, STAGES[i], STAGES[i + 1]).toFixed(3));
-    b.toggleAttribute('aria-current', p >= STAGES[i] && p < STAGES[i + 1]);
+  stage.classList.toggle('idle', pos === play.to && enter === 1);
+  steps.forEach((el, i) => {
+    const lit = i === stop && card < 0.05 && isNight === (i === steps.length - 1);
+    el.classList.toggle('on', flat ? !i : lit);
   });
-  railBar.style.opacity = 1 - Math.min(1, card * 3);
-  railBar.style.visibility = card > 0.33 ? 'hidden' : '';
+  rail.forEach((b, i) => {
+    b.style.setProperty('--f', ramp(p, STOPS[i], STOPS[i + 1]).toFixed(3));
+    b.toggleAttribute('aria-current', i === stop - 1);
+  });
+  [railBar, onward].forEach(el => {
+    el.style.opacity = 1 - Math.min(1, card * 3);
+    el.style.visibility = card > 0.33 ? 'hidden' : '';
+  });
   real.style.visibility = card > 0.02 ? 'visible' : 'hidden';
   real.style.pointerEvents = wipe > 0.5 ? 'auto' : 'none';
   real.style.setProperty('--txt', ramp(card, 0.5, 1).toFixed(3));
@@ -187,7 +205,7 @@ function paint() {
   if (plaza) {
     const { w, h, card: c } = view;
     let frame = view.frame;
-    if (view.intro) frame = blend(view.intro, frame, ease(ramp(p, 0.05, 0.11)));
+    if (view.intro) frame = blend(view.intro, frame, ease(ramp(p, 0, 0.14)));
     frame = blend(frame, c, card);
     const inset = [c.y, w - c.x - c.w, h - c.y - c.h, c.x].map(v => `${(v * card).toFixed(1)}px`);
     const radius = (isPhone() ? 28 : 38) * Math.min(1, card * 2);
@@ -196,24 +214,35 @@ function paint() {
   }
 
   const wasDark = heroIsDark;
-  heroIsDark = night > 0.5 || card > 0.3;
+  heroIsDark = isNight || card > 0.3;
   if (wasDark !== heroIsDark) paintChrome();
   dirty = false;
 }
 
-// Critically damped follow: starts and stops without a jolt, whatever the wheel or finger does.
-function follow(target, dt) {
-  const omega = 2 / (calm ? 0.12 : 0.26);
-  const x = omega * dt;
-  const decay = 1 / (1 + x + 0.48 * x * x + 0.235 * x * x * x);
-  const gap = pos - target;
-  const push = (speed + omega * gap) * dt;
-  speed = (speed - omega * push) * decay;
-  pos = target + (gap + push) * decay;
-  if (Math.abs(pos - target) < 2e-5 && Math.abs(speed) < 2e-4) {
-    pos = target;
+// Eases to a stop and keeps the current speed, so changing course halfway never jolts.
+function playTo(target) {
+  if (target === play.to) return;
+  const gap = target - pos;
+  let time = Math.min(4, 6 * Math.sqrt(Math.abs(gap))) * (gap < 0 ? 0.6 : 1);
+  if (speed * gap > 0) time = Math.min(time, (3 * gap) / speed);
+  Object.assign(play, { from: pos, to: target, speed, at: 0, time: Math.max(0.3, time) });
+}
+
+function advance(dt) {
+  if (pos === play.to) return;
+  play.at += dt;
+  const { from, to, time } = play;
+  const x = Math.min(1, play.at / time);
+  if (x === 1) {
+    pos = to;
     speed = 0;
+    return;
   }
+  const x2 = x * x;
+  const x3 = x2 * x;
+  pos = from + (to - from) * (3 * x2 - 2 * x3) + play.speed * time * (x3 - 2 * x2 + x);
+  pos = clamp(pos, 0, STOPS[LAST]);
+  speed = ((to - from) * 6 * (x - x2)) / time + play.speed * (3 * x2 - 4 * x + 1);
 }
 
 let looping = false;
@@ -228,7 +257,7 @@ function loop(now) {
   lastTime = now;
 
   const before = pos;
-  follow(clamp((scrollY - view.start) / view.span), dt);
+  advance(dt);
   const settle = 1 - Math.exp(-dt * 5);
   orbit.az += (orbit.toAz - orbit.az) * settle;
   orbit.el += (orbit.toEl - orbit.el) * settle;
@@ -261,25 +290,136 @@ new IntersectionObserver(([entry]) => {
   }
 }).observe(build);
 
-let chromeQueued = false;
+// Moving between stops. The stage is pinned, so the page can jump to a stop without showing it.
+
+const stopY = n => view.start + n * view.gap;
+const isPinned = (gap = view.gap) => scrollY >= view.start - 1 && scrollY <= view.start + gap * LAST + 1;
+const canStep = dir => stop + dir >= 0 && stop + dir <= LAST;
+const scrollToStop = () => scrollTo({ top: stopY(stop), behavior: 'instant' });
+let scrolledAt = -1e4;
+let settling = 0;
+let touch = null;
+
+function setStop(n) {
+  if (n === stop) return;
+  stop = n;
+  playTo(STOPS[n]);
+  dirty = true;
+}
+
+function go(n) {
+  const pinned = isPinned();
+  setStop(clamp(n, 0, LAST));
+  if (pinned) scrollToStop();
+  else scrollTo({ top: stopY(stop), behavior: scrollStyle });
+}
+
+function settle() {
+  if (!flat && !touch && isPinned() && Math.abs(scrollY - stopY(stop)) > 1) scrollToStop();
+}
+
+let scrollQueued = false;
 addEventListener(
   'scroll',
   () => {
-    if (chromeQueued) return;
-    chromeQueued = true;
+    if (!flat && Math.abs(scrollY - stopY(stop)) > 1) {
+      scrolledAt = performance.now();
+      setStop(clamp(Math.round((scrollY - view.start) / view.gap), 0, LAST));
+      clearTimeout(settling);
+      settling = setTimeout(settle, 160);
+    }
+    if (scrollQueued) return;
+    scrollQueued = true;
     requestAnimationFrame(() => {
-      chromeQueued = false;
+      scrollQueued = false;
       paintChrome();
     });
   },
   { passive: true }
 );
 
-rail.forEach(b =>
-  b.addEventListener('click', () =>
-    scrollTo({ top: view.start + (+b.dataset.p / LAST) * BUILT * view.span, behavior: scrollStyle })
-  )
+// Trackpads keep sending events after the fingers lift. A new step needs a pause, a change of
+// direction or a stronger push.
+const wheel = { time: -1e4, stepped: -1e4, level: 0, steady: 0, dir: 0, sum: 0 };
+build.addEventListener(
+  'wheel',
+  e => {
+    const size = Math.abs(e.deltaY) * (e.deltaMode ? 32 : 1);
+    if (flat || e.ctrlKey || !size || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    const now = e.timeStamp;
+    const dir = Math.sign(e.deltaY);
+    const since = now - wheel.stepped;
+    const level = wheel.level * 0.85;
+    const steady = size >= wheel.level && size > 30 ? wheel.steady + 1 : 0;
+    const fresh =
+      now - wheel.time > 160 ||
+      dir !== wheel.dir ||
+      (since > 350 && size > level * 1.6 + 8) ||
+      (since > 700 && steady > 2);
+    Object.assign(wheel, { time: now, level: Math.max(size, level), steady: fresh ? 0 : steady, dir });
+    if (fresh) {
+      const free = !isPinned() || !canStep(dir) || now - scrolledAt < 120;
+      Object.assign(wheel, { sum: 0, used: false, free });
+    }
+    if (wheel.free || !e.cancelable) return;
+    e.preventDefault();
+    wheel.sum += size;
+    if (wheel.used || wheel.sum < 10) return;
+    wheel.used = true;
+    wheel.stepped = now;
+    go(stop + dir);
+  },
+  { passive: false }
 );
+
+build.addEventListener(
+  'touchstart',
+  e => {
+    const [t] = e.touches;
+    touch = { x: t.clientX, y: t.clientY, dir: 0, free: flat || e.touches.length > 1 || !isPinned() };
+  },
+  { passive: true }
+);
+build.addEventListener(
+  'touchmove',
+  e => {
+    if (!touch || touch.free) return;
+    const dx = touch.x - e.touches[0].clientX;
+    const dy = touch.y - e.touches[0].clientY;
+    if (!touch.dir) {
+      touch.dir = Math.sign(dy);
+      touch.free = Math.abs(dx) > Math.abs(dy) || !canStep(touch.dir) || !e.cancelable;
+      if (touch.free) return;
+    }
+    e.preventDefault();
+    if (touch.used || dy * touch.dir < 24) return;
+    touch.used = true;
+    go(stop + touch.dir);
+  },
+  { passive: false }
+);
+['touchend', 'touchcancel'].forEach(type =>
+  build.addEventListener(type, e => {
+    if (e.touches.length) return;
+    touch = null;
+    clearTimeout(settling);
+    settling = setTimeout(settle, 160);
+  })
+);
+
+addEventListener('keydown', e => {
+  const back = e.key === 'ArrowUp' || e.key === 'PageUp' || (e.key === ' ' && e.shiftKey);
+  if (!back && !['ArrowDown', 'PageDown', ' '].includes(e.key)) return;
+  const busy = e.key === ' ' ? 'a, button, input, textarea, select' : 'input, textarea, select';
+  if (flat || e.defaultPrevented || e.target.closest?.(busy) || $('dialog[open]')) return;
+  const dir = back ? -1 : 1;
+  if (!isPinned() || !canStep(dir)) return;
+  e.preventDefault();
+  if (!e.repeat) go(stop + dir);
+});
+
+rail.forEach((b, i) => b.addEventListener('click', () => go(i + 1)));
+onward.addEventListener('click', () => go(stop + 1));
 
 cut.addEventListener('input', () => {
   compared = true;
@@ -309,15 +449,16 @@ if (finePointer && !calm) {
 
 async function startPlaza() {
   try {
-    const { createPlaza } = await import('./plaza.js?v=4');
+    const { createPlaza } = await import('./plaza.js?v=5');
     const scene = createPlaza(canvas, { mobile: isPhone(), calm });
     canvas.addEventListener('webglcontextlost', showPhotoInstead);
     scene.resize(view.w, view.h, 1);
     await Promise.all([scene.prepare(view.w, view.h), Promise.race([document.fonts.ready, wait(1500)])]);
     plaza = scene;
-    pos = clamp((scrollY - view.start) / view.span);
+    pos = play.to = STOPS[stop];
+    speed = 0;
     enterAt = performance.now();
-    enter = pos > 0.02 ? 1 : 0;
+    enter = stop ? 1 : 0;
     measure();
     stage.classList.add('ready');
   } catch (error) {
@@ -824,5 +965,5 @@ openProject(0);
 setLang(new URLSearchParams(location.search).get('lang') || remember(local, 'swd-lang') || 'en');
 restoreDraft();
 const resized = new ResizeObserver(measure);
-[stage, steps[0].el, compare].forEach(el => resized.observe(el));
+[stage, steps[0], compare].forEach(el => resized.observe(el));
 startPlaza();

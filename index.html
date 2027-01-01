@@ -21,9 +21,9 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=6">
-<link rel="modulepreload" href="js/content.js?v=7">
-<link rel="modulepreload" href="js/plaza.js?v=4">
+<link rel="stylesheet" href="css/site.css?v=7">
+<link rel="modulepreload" href="js/content.js?v=8">
+<link rel="modulepreload" href="js/plaza.js?v=5">
 <link rel="modulepreload" href="js/vendor/three.min.js">
 </head>
 <body>
@@ -54,28 +54,28 @@
     <div class="scrim day"></div><div class="scrim dusk"></div>
 
     <div class="steps">
-      <article class="step on" data-from="-1" data-to=".058">
+      <article class="step on">
         <h1 data-t="hero.title">Commercial construction, built to last</h1>
         <p data-t="hero.text">SWD builds plazas, walls, walkways and foundations for commercial projects in Georgia. Scroll down and watch one go up.</p>
         <p class="acts"><a class="btn" href="#bid" data-t="cta.bid">Request a bid</a><a class="btn line" href="#projects" data-t="cta.projects">See our projects</a></p>
       </article>
-      <article class="step" data-from=".075" data-to=".245">
+      <article class="step">
         <h2 data-t="s1.title">Grade the site</h2>
         <p data-t="s1.text">We mark the layout, dig the footings and shape the red clay until it holds its lines.</p>
       </article>
-      <article class="step" data-from=".26" data-to=".395">
+      <article class="step">
         <h2 data-t="s2.title">Build the base</h2>
         <p data-t="s2.text">Compacted stone goes down first. Then the concrete band that keeps every paver in line.</p>
       </article>
-      <article class="step" data-from=".41" data-to=".57">
+      <article class="step">
         <h2 data-t="s3.title">Set the stone</h2>
         <p data-t="s3.text">Block core, stone face. Seat walls ring the plaza and a center wall anchors it.</p>
       </article>
-      <article class="step" data-from=".585" data-to=".755">
+      <article class="step">
         <h2 data-t="s4.title">Lay the pavers</h2>
         <p data-t="s4.text">Herringbone brick in two colors, set piece by piece and cut to meet the curve.</p>
       </article>
-      <article class="step" data-from=".77" data-to=".9">
+      <article class="step">
         <h2 data-t="s5.title">Finish the grounds</h2>
         <p data-t="s5.text">The trail ties in, the beds are planted and the lamp posts go up.</p>
       </article>
@@ -98,12 +98,14 @@
       </div>
     </div>
 
+    <button type="button" class="onward" id="onward" aria-label="Next step" data-tl="onward"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+
     <ol class="rail" id="rail" aria-label="Build stages">
-      <li><button type="button" data-p=".17"><b>1</b><span data-t="r1">Grade</span></button></li>
-      <li><button type="button" data-p=".34"><b>2</b><span data-t="r2">Base</span></button></li>
-      <li><button type="button" data-p=".50"><b>3</b><span data-t="r3">Stone</span></button></li>
-      <li><button type="button" data-p=".70"><b>4</b><span data-t="r4">Pavers</span></button></li>
-      <li><button type="button" data-p=".84"><b>5</b><span data-t="r5">Finish</span></button></li>
+      <li><button type="button"><b>1</b><span data-t="r1">Grade</span></button></li>
+      <li><button type="button"><b>2</b><span data-t="r2">Base</span></button></li>
+      <li><button type="button"><b>3</b><span data-t="r3">Stone</span></button></li>
+      <li><button type="button"><b>4</b><span data-t="r4">Pavers</span></button></li>
+      <li><button type="button"><b>5</b><span data-t="r5">Finish</span></button></li>
     </ol>
   </div>
 </section>
@@ -191,6 +193,6 @@
   <button type="button" class="nav n" id="boxN" aria-label="Next" data-tl="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
 </dialog>
 
-<script type="module" src="js/main.js?v=8"></script>
+<script type="module" src="js/main.js?v=9"></script>
 </body>
 </html>

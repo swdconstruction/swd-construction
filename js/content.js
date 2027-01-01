@@ -44,6 +44,7 @@ export const ES = {
   'real.slider': 'Comparar modelo 3D y foto de obra',
   'projects.title': 'Proyectos',
   'services.title': 'Lo que construimos',
+  onward: 'Siguiente etapa',
   prev: 'Anterior',
   next: 'Siguiente',
   close: 'Cerrar',

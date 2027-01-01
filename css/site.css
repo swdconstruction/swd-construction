@@ -287,7 +287,8 @@ button {
 
 /* scroll build */
 .build {
-  height: 820vh;
+  height: 370vh;
+  height: 370svh;
   background: var(--char);
 }
 .stage {
@@ -404,7 +405,7 @@ button {
   position: absolute;
   inset: auto 0 0;
   height: var(--band);
-  padding: 0 var(--gut);
+  padding: 0 calc(var(--gut) + 64px) 0 var(--gut);
   background: rgba(35, 35, 35, 0.995);
   color: var(--white);
   display: grid;
@@ -454,6 +455,39 @@ button {
   text-decoration-color: var(--yellow);
   text-decoration-thickness: 3px;
   text-underline-offset: 6px;
+}
+.onward {
+  position: absolute;
+  z-index: 1;
+  right: var(--gut);
+  bottom: calc((var(--band) - 44px) / 2);
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 2px solid #6b6b6b;
+  border-radius: 50%;
+  background: none;
+  color: var(--light);
+  transition:
+    background-color 0.3s,
+    border-color 0.3s,
+    color 0.3s;
+}
+.idle .onward,
+.onward:hover {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: var(--char);
+}
+.idle .onward svg {
+  animation: nudge 1.8s ease-in-out infinite;
+}
+@keyframes nudge {
+  50% {
+    transform: translateY(4px);
+  }
 }
 .real {
   position: absolute;
@@ -1295,9 +1329,6 @@ input::placeholder {
     text-transform: uppercase;
     padding: 12px 0;
   }
-  .build {
-    height: 700vh;
-  }
   .scrim.day {
     background: linear-gradient(
       180deg,
@@ -1357,7 +1388,14 @@ input::placeholder {
     background: var(--char);
   }
   .rail {
+    grid-template-columns: repeat(5, minmax(max-content, 1fr));
     gap: 6px;
+    padding-right: calc(var(--gut) + 50px);
+  }
+  .onward {
+    width: 40px;
+    height: 40px;
+    bottom: calc((var(--band) - 40px) / 2);
   }
   .rail button {
     font-size: 13.5px;
@@ -1537,6 +1575,9 @@ input::placeholder {
   .step {
     transform: none;
   }
+  .idle .onward svg {
+    animation: none;
+  }
   .burger i,
   .svc h3,
   .svc .more,
@@ -1552,6 +1593,7 @@ input::placeholder {
   position: relative;
 }
 .flat .rail,
+.flat .onward,
 .flat .real,
 .flat .step:not(:first-child),
 .flat .stage canvas {

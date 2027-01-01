@@ -1375,37 +1375,37 @@ export function createPlaza(canvas, { mobile = false, calm = false } = {}) {
       ground.uGrade.value = smooth(seg(0.05, 0.22));
       ground.uTrench.value = smooth(seg(0.09, 0.2));
       ground.uBase.value = seg(0.25, 0.37);
-      ground.uTrail.value = Math.pow(seg(0.73, 0.82), 1.4);
-      ground.uMulch.value = seg(0.74, 0.81);
-      ground.uSod.value = seg(0.74, 0.85);
+      ground.uTrail.value = Math.pow(seg(0.77, 0.845), 1.4);
+      ground.uMulch.value = seg(0.77, 0.83);
+      ground.uSod.value = seg(0.77, 0.865);
       stakeK.set(enter, seg(0.26, 0.33));
-      pileK.set(1, seg(0.7, 0.78));
-      band(smooth(seg(0.3, 0.4)));
-      curb1(smooth(seg(0.14, 0.25)));
-      curb2(smooth(seg(0.16, 0.27)));
-      cmuK.set(seg(0.36, 0.45));
-      seatK.set(seg(0.4, 0.53));
+      pileK.set(1, seg(0.69, 0.77));
+      band(smooth(seg(0.3, 0.395)));
+      curb1(smooth(seg(0.13, 0.235)));
+      curb2(smooth(seg(0.145, 0.25)));
+      cmuK.set(seg(0.405, 0.47));
+      seatK.set(seg(0.405, 0.53));
       capK.set(seg(0.49, 0.57));
-      faceK.set(seg(0.43, 0.54));
-      topK.set(seg(0.53, 0.585));
+      faceK.set(seg(0.45, 0.545));
+      topK.set(seg(0.53, 0.578));
       palK.set(seg(0.34, 0.36), seg(0.71, 0.77));
-      stackK.set(seg(0.35, 0.42), seg(0.55, 0.75));
-      tan.set(seg(0.57, 0.665));
+      stackK.set(seg(0.345, 0.4), seg(0.585, 0.75));
+      tan.set(seg(0.583, 0.67));
       tanEdge.set(seg(0.62, 0.69));
-      red.set(seg(0.63, 0.765));
-      redEdge.set(seg(0.7, 0.775));
+      red.set(seg(0.635, 0.765));
+      redEdge.set(seg(0.7, 0.77));
       shrubK.set(seg(0.78, 0.86));
       tuftK.set(seg(0.79, 0.87));
       treeK.forEach(k => k.set(seg(0.77, 0.86)));
-      bedK.set(seg(0.76, 0.84));
-      lampK.set(seg(0.76, 0.835));
-      const lampUp = clamp(seg(0.76, 0.835) * 1.02);
+      bedK.set(seg(0.77, 0.845));
+      lampK.set(seg(0.775, 0.845));
+      const lampUp = clamp(seg(0.775, 0.845) * 1.02);
       glasses.forEach((m, i) => {
         m.visible = lampUp > 0.55 + i * 0.08;
       });
 
-      const dig = seg(0, 0.22),
-        go = smooth(seg(0.2, 0.31)),
+      const dig = seg(0, 0.245),
+        go = smooth(seg(0.25, 0.33)),
         cyc = dig * PI * 7;
       ex.root.visible = go < 1;
       ex.root.position.set(mix(4.6, 14.4, go), 0.05, mix(-9.9, -31, go));
